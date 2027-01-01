@@ -21,12 +21,10 @@ export default function CopyButton({ value, label }: { value: string; label: str
         navigator.clipboard.writeText(value).then(() => setCopied(true), () => {});
       }}
       aria-label={label}
-      className="flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors hover:bg-panel"
+      className="btn btn-solid"
     >
-      <span className="min-w-0 flex-1 truncate text-right font-mono text-[12.5px] text-fg-2">
-        {copied ? "Copied" : `@${value}`}
-      </span>
-      <Icon size={14} strokeWidth={1.75} className="shrink-0 text-fg-3" aria-hidden />
+      <span aria-live="polite">{copied ? "Copied" : `@${value}`}</span>
+      <Icon size={15} aria-hidden />
     </button>
   );
 }

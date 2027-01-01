@@ -1,87 +1,76 @@
-import { Fragment, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Toc, { type TocItem } from "@/components/docs/Toc";
-import { PAGES } from "@/content/projects";
-import { SITE } from "@/content/site";
 
-type Crumb = { href: string; label: string };
+type PageLink = { href: string; label: string };
 
 export default function DocPage({
-  href,
-  crumbs,
   title,
   lede,
+  up = [],
+  actions,
   toc,
+  prev,
+  next,
   children,
 }: {
-  href: string;
-  crumbs: Crumb[];
   title: string;
   lede?: ReactNode;
+  /** The pages above this one. */
+  up?: PageLink[];
+  actions?: ReactNode;
   toc?: TocItem[];
+  prev?: PageLink;
+  next?: PageLink;
   children: ReactNode;
 }) {
-  const position = PAGES.findIndex((page) => page.href === href);
-  const prev = PAGES[position - 1];
-  const next = PAGES[position + 1];
-
   return (
-    <div className="page-in mx-auto flex max-w-[1020px] gap-14 px-5 pb-28 pt-[100px] sm:px-8 lg:px-12 lg:pb-14 lg:pt-14">
+    <div className="page-in mx-auto flex max-w-[1060px] gap-12 px-5 pb-16 pt-20 sm:px-8 lg:px-10 lg:pt-12">
       <article className="min-w-0 flex-1">
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 font-mono text-xs text-fg-3">
-          <Link href="/" className="transition-colors hover:text-fg">
-            {SITE.name}
-          </Link>
-          {crumbs.map((crumb) => (
-            <Fragment key={crumb.href}>
-              <span aria-hidden>/</span>
-              <Link href={crumb.href} className="transition-colors hover:text-fg">
-                {crumb.label}
+        {up.length > 0 && (
+          <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap gap-1.5 text-[13px] text-fg-3">
+            {up.map((page) => (
+              <span key={page.href} className="flex gap-1.5">
+                <Link href={page.href} className="hover:text-fg">
+                  {page.label}
+                </Link>
+                <span aria-hidden>/</span>
+              </span>
+            ))}
+            <span aria-current="page">{title}</span>
+          </nav>
+        )}
+        <h1 className="display text-[30px] sm:text-[34px]">{title}</h1>
+        {lede && <p className="mt-2.5 max-w-[62ch] text-[16px] leading-relaxed text-fg-2">{lede}</p>}
+        {actions && <div className="mt-5 flex flex-wrap gap-2">{actions}</div>}
+
+        <div className="mt-8">{children}</div>
+
+        {(prev || next) && (
+          <nav aria-label="More pages" className="mt-14 flex justify-between gap-6 border-t border-line pt-5 text-[14px]">
+            {prev ? (
+              <Link href={prev.href} className="flex items-center gap-2 font-medium hover:text-amber">
+                <ArrowLeft size={15} aria-hidden /> {prev.label}
               </Link>
-            </Fragment>
-          ))}
-        </nav>
+            ) : (
+              <span />
+            )}
+            {next && (
+              <Link href={next.href} className="flex items-center gap-2 text-right font-medium hover:text-amber">
+                {next.label} <ArrowRight size={15} aria-hidden />
+              </Link>
+            )}
+          </nav>
+        )}
 
-        <h1 className="mt-5 text-[2.5rem] font-semibold leading-[1.1] tracking-[-0.035em]">{title}</h1>
-        {lede && <p className="mt-4 text-[17px] leading-relaxed text-fg-2">{lede}</p>}
-
-        <div className="mt-10">{children}</div>
-
-        <nav aria-label="Pagination" className="mt-16 grid gap-3 sm:grid-cols-2">
-          {prev ? (
-            <Link
-              href={prev.href}
-              className="group rounded-lg border border-line px-4 py-3 transition-colors hover:border-line-strong hover:bg-panel"
-            >
-              <span className="flex items-center gap-1.5 font-mono text-[11px] text-fg-3">
-                <ArrowLeft size={12} aria-hidden /> Previous
-              </span>
-              <span className="mt-1 block text-[14px] font-medium">{prev.title}</span>
-            </Link>
-          ) : (
-            <span className="hidden sm:block" />
-          )}
-          {next && (
-            <Link
-              href={next.href}
-              className="group rounded-lg border border-line px-4 py-3 text-right transition-colors hover:border-line-strong hover:bg-panel"
-            >
-              <span className="flex items-center justify-end gap-1.5 font-mono text-[11px] text-fg-3">
-                Next <ArrowRight size={12} aria-hidden />
-              </span>
-              <span className="mt-1 block text-[14px] font-medium">{next.title}</span>
-            </Link>
-          )}
-        </nav>
-
-        <footer className="mt-12 flex flex-wrap justify-between gap-2 border-t border-line pt-5 font-mono text-[11px] text-fg-3">
-          <span>© 2026 ImOrionOriginal</span>
+        <footer className="mt-10 flex flex-wrap justify-between gap-2 text-[13px] text-fg-3">
+          <span>© 2027 ImOrionOriginal</span>
           <span>Made for fun in Ankara</span>
         </footer>
       </article>
 
-      {toc && <Toc items={toc} />}
+      {toc && toc.length > 1 && <Toc items={toc} />}
     </div>
   );
 }

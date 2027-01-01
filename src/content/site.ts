@@ -23,14 +23,13 @@ export const SITE = {
 export type NavItem = {
   href: string;
   label: string;
-  tile: string;
   icon: LucideIcon;
 };
 
 export const NAV: NavItem[] = [
-  { href: "/bio", label: "Bio", tile: "bio/links", icon: UserRound },
-  { href: "/projects", label: "Projects", tile: "projects", icon: Layers },
-  { href: "/reviews", label: "Reviews", tile: "reviews", icon: MessageSquareQuote },
+  { href: "/bio", label: "Bio", icon: UserRound },
+  { href: "/reviews", label: "Reviews", icon: MessageSquareQuote },
+  { href: "/projects", label: "Projects", icon: Layers },
 ];
 
 export type SocialLink = {

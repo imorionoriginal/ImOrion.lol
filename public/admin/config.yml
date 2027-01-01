@@ -42,6 +42,12 @@ collections:
     identifier_field: title
     fields:
       - { name: title, label: Başlık, hint: "Sayfa adresi bundan oluşur." }
+      - name: category
+        label: Kategori
+        widget: select
+        options: [Apps, Games, Edits, VFX, Bots, Websites, Other]
+        hint: "Sol menüde ve projeler sayfasında bu gruba girer."
+      - { name: featured, label: Öne çıkar, widget: boolean, required: false, hint: "İlk üç öne çıkan proje ana sayfadaki kemer yıldızları olur." }
       - { name: type, label: Tür, hint: "Örnek: Roblox game, Discord bot, Video edit" }
       - { name: role, label: Rolüm, hint: "Örnek: Scripter, Developer, Editor" }
       - { name: year, label: Yıl }
@@ -71,6 +77,7 @@ collections:
         media_folder: /public/videos
         public_folder: /videos
         hint: "En fazla 10 MB. Daha büyük videoyu YouTube'a yükle (liste dışı da olur) ve linkini üstteki alana yapıştır."
+      - { name: portrait, label: Dikey video, widget: boolean, required: false, hint: "Video dosyası TikTok gibi dikse aç." }
       - name: poster
         label: Video kapağı
         widget: image
@@ -82,6 +89,8 @@ collections:
       - { name: status, label: Durum, required: false, hint: "Örnek: Private for now, Paid, Released" }
       - { name: linkLabel, label: Link yazısı, required: false, hint: "Örnek: Discord server, Roblox, TikTok" }
       - { name: linkUrl, label: Link adresi, required: false }
+      - { name: link2Label, label: İkinci link yazısı, required: false, hint: "Örnek: GitHub" }
+      - { name: link2Url, label: İkinci link adresi, required: false }
 
   - name: building
     label: Şu an yaptıklarım

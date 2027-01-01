@@ -7,17 +7,19 @@ export default function ProjectVideo({
   src,
   poster,
   title,
+  portrait = false,
 }: {
   src: string;
   poster?: string;
   title: string;
+  portrait?: boolean;
 }) {
   const { pause, resume } = usePlayer();
   const pausedMusic = useRef(false);
 
   return (
-    <div className="overflow-hidden rounded-lg border border-line bg-panel">
-      {/* The file is 65 MB, so nothing downloads until someone presses play. */}
+    <div className="overflow-hidden rounded-[10px] border border-line bg-panel">
+      {/* Some files are big, so nothing downloads until someone presses play. */}
       <video
         src={src}
         poster={poster}
@@ -25,7 +27,7 @@ export default function ProjectVideo({
         controls
         playsInline
         preload="none"
-        className="block aspect-video w-full"
+        className={`block w-full ${portrait ? "aspect-[9/16]" : "aspect-video"}`}
         onPlay={() => {
           pausedMusic.current = pause();
         }}

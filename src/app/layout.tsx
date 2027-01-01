@@ -1,18 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import MusicPlayer from "@/components/MusicPlayer";
+import { Mona_Sans } from "next/font/google";
+import Search from "@/components/Search";
+import Sky from "@/components/Sky";
 import { SITE } from "@/content/site";
 import { PlayerProvider } from "@/lib/player";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const mona = Mona_Sans({
+  variable: "--font-mona",
   subsets: ["latin", "latin-ext"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
 });
 
 export const metadata: Metadata = {
@@ -36,7 +33,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#040407",
 };
 
 export default function RootLayout({
@@ -48,12 +45,13 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      className={mona.variable}
     >
       <body>
         <PlayerProvider>
-          <MusicPlayer />
+          <Sky />
           {children}
+          <Search />
         </PlayerProvider>
       </body>
     </html>

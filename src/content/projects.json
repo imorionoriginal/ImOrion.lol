@@ -1,15 +1,82 @@
 [
   {
+    "title": "Firstlight",
+    "category": "Apps",
+    "featured": true,
+    "type": "Roblox launcher",
+    "role": "Developer",
+    "year": "2026",
+    "summary": "The best Roblox bootstrapper. Small, fast, built in Rust.",
+    "about": "Starts Roblox and Studio and keeps them up to date. Shows which FastFlags really work, tracks your play time and puts your game on your Discord status.",
+    "images": [
+      "/media/projects/firstlight-home.webp",
+      "/media/projects/firstlight-flags.webp",
+      "/media/projects/firstlight-performance.webp",
+      "/media/projects/firstlight-look.webp",
+      "/media/projects/firstlight-activity.webp"
+    ],
+    "status": "Released, open source (MIT)",
+    "linkLabel": "Download for Windows",
+    "linkUrl": "https://github.com/imorionoriginal/firstlight/releases/latest/download/Firstlight.exe",
+    "link2Label": "GitHub",
+    "link2Url": "https://github.com/imorionoriginal/firstlight"
+  },
+  {
+    "title": "Isle",
+    "category": "Apps",
+    "featured": true,
+    "type": "Windows desktop",
+    "role": "Developer",
+    "year": "2027",
+    "summary": "The best tiling desktop for Windows 11.",
+    "about": "An Arch Linux + Hyprland style desktop: tiling windows, ten workspaces and a shortcut for everything. With its own search, terminal, live wallpapers and eight themes.",
+    "images": [
+      "/media/projects/isle-terminal.webp",
+      "/media/projects/isle-search.webp",
+      "/media/projects/isle-panel.webp",
+      "/media/projects/isle-wallpapers.webp"
+    ],
+    "videoFile": "/videos/isle-tour.mp4",
+    "poster": "/media/projects/isle-terminal.webp",
+    "status": "Released, open source (MIT)",
+    "linkLabel": "Download for Windows 11",
+    "linkUrl": "https://github.com/imorionoriginal/isle/releases/latest/download/Isle.zip",
+    "link2Label": "GitHub",
+    "link2Url": "https://github.com/imorionoriginal/isle"
+  },
+  {
+    "title": "Orion's Math",
+    "category": "Apps",
+    "featured": true,
+    "type": "Web app",
+    "role": "Developer",
+    "year": "2026",
+    "summary": "The best Zetamac alternative, for PC and phone.",
+    "about": "A mental math trainer with eight modes. Shows what slows you down and how you improve. Works offline.",
+    "images": [
+      "/media/projects/orions-math-game.webp",
+      "/media/projects/orions-math-home.webp",
+      "/media/projects/orions-math-results.webp",
+      "/media/projects/orions-math-stats.webp"
+    ],
+    "status": "Live",
+    "linkLabel": "Play in the browser",
+    "linkUrl": "https://imorionoriginal.github.io/Orion-s-Math/",
+    "link2Label": "GitHub",
+    "link2Url": "https://github.com/imorionoriginal/Orion-s-Math"
+  },
+  {
     "title": "Momentum",
+    "category": "Games",
     "type": "Roblox game",
     "role": "Scripter",
     "year": "2026",
     "summary": "A parkour game with some cool movement mechanics.",
     "about": "We're making our own maps, scripts, mechanics, lighting and a lot more. This is gonna be peak.",
     "images": [
-      "/media/projects/Momentum3.png",
-      "/media/projects/Momentum1.png",
-      "/media/projects/Momentum2.png"
+      "/media/projects/momentum-3.webp",
+      "/media/projects/momentum-1.webp",
+      "/media/projects/momentum-2.webp"
     ],
     "status": "Private for now",
     "linkLabel": "Discord server",
@@ -17,53 +84,52 @@
   },
   {
     "title": "Parkour Redone",
+    "category": "Games",
     "type": "Roblox game",
     "role": "Main Scripter",
     "year": "2025",
     "summary": "A modded Parkour Reborn made by Fynndo.",
     "about": "New self-made districts, a self-made announcement system, a self-made movement fix and a lot more.\n\nIt's private because it's a copy of the game. We're just making it for fun.",
     "images": [
-      "/media/projects/Redone1.png",
-      "/media/projects/Redone2.png",
-      "/media/projects/Redone3.png"
+      "/media/projects/redone-1.webp",
+      "/media/projects/redone-2.webp",
+      "/media/projects/redone-3.webp"
     ],
     "status": "Private",
     "linkLabel": "Discord server",
     "linkUrl": "https://discord.gg/YzkKtBaDQ4"
   },
   {
-    "title": "VFX Showcase",
-    "type": "VFX",
-    "role": "VFX Artist",
-    "year": "2025",
-    "summary": "Some VFX I made for fun.",
-    "about": "I'll make more soon.",
-    "images": [
-      "/media/projects/VFX1.png",
-      "/media/projects/VFX2.png",
-      "/media/projects/VFX3.png"
-    ],
-    "linkLabel": "Discord server",
-    "linkUrl": "https://discord.gg/b9VK6UTD69"
+    "title": "Isle Ad",
+    "category": "Edits",
+    "type": "Video edit",
+    "role": "Editor",
+    "year": "2027",
+    "summary": "A short ad for Isle.",
+    "videoFile": "/videos/isle-ad.mp4",
+    "portrait": true,
+    "poster": "/media/projects/isle-ad.webp",
+    "song": "Anor - LO0K",
+    "linkLabel": "Isle on GitHub",
+    "linkUrl": "https://github.com/imorionoriginal/isle"
   },
   {
-    "title": "Discord Backup Bot",
-    "type": "Discord bot",
-    "role": "Developer",
-    "year": "2025",
-    "summary": "A Discord bot that backs up and restores servers.",
-    "about": "Copy one server and paste it into any other: roles, perms, channels.\n\nBackups are stored on your own PC, so your data stays with you.",
-    "images": [
-      "/media/projects/backup1.png",
-      "/media/projects/backup2.png",
-      "/media/projects/backup3.png"
-    ],
-    "status": "Paid, contact me to buy it",
-    "linkLabel": "Discord server",
-    "linkUrl": "https://discord.gg/b9VK6UTD69"
+    "title": "Firstlight Ad",
+    "category": "Edits",
+    "type": "Video edit",
+    "role": "Editor",
+    "year": "2026",
+    "summary": "A short ad for Firstlight.",
+    "videoFile": "/videos/firstlight-ad.mp4",
+    "portrait": true,
+    "poster": "/media/projects/firstlight-ad.webp",
+    "song": "CRYST4L",
+    "linkLabel": "Firstlight on GitHub",
+    "linkUrl": "https://github.com/imorionoriginal/firstlight"
   },
   {
     "title": "Redliner Edit",
+    "category": "Edits",
     "type": "Video edit",
     "role": "Editor",
     "year": "2026",
@@ -75,37 +141,17 @@
     "linkUrl": "https://www.tiktok.com/@imorionoriginal/video/7653832665166105872"
   },
   {
-    "title": "Kontra Edit - Freak Out",
-    "type": "Video Edit",
-    "role": "Editor",
-    "year": "2026",
-    "summary": "a kontra edit made by me bc i bored.",
-    "videoFile": "/videos/FREAK OUT.mp4",
-    "poster": "/media/projects/FreakOutPoster.jpg",
-    "song": "Freak Out",
-    "status": "Released",
-    "linkLabel": "Kontra Discord Server",
-    "linkUrl": "https://discord.gg/3NCAvgN6t"
-  },
-  {
     "title": "The Infinite Table",
+    "category": "Apps",
     "type": "Pc App",
     "role": "Developer",
     "year": "2026",
     "summary": "my first public own project is \"The Infinite Table\" this app allows you to easily draw/plan everything easily.",
     "images": [
-      "/media/projects/image.webp"
+      "/media/projects/infinite-table.webp"
     ],
     "status": "Released",
-    "linkLabel": "Repo:",
+    "linkLabel": "GitHub",
     "linkUrl": "https://github.com/imorionoriginal/The-Infinite-Board"
-  },
-  {
-    "title": "Impact VFX",
-    "type": "VFX",
-    "role": "VFX Artist",
-    "year": "2026",
-    "summary": "a animated impact vfx. (its my first animated vfx)",
-    "videoFile": "/media/medaltvscreenrecording20261108224930903-trim-1794167398888.mp4"
   }
 ]

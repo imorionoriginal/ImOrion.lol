@@ -1,6 +1,10 @@
 # ImOrion.lol
 my portfolio website
 
+The site is laid out like docs: a sidebar, a projects page with search, categories and pages, and one page per project. The sky behind it is raw WebGL (`src/lib/sky`): the stars of Orion sit at their real places, and the camera flies to another spot when the page changes.
+
+A new project only needs an entry in the panel. The first three featured ones become the belt stars on the home page. Projects with something interactive at the top are listed in `src/app/(pages)/projects/[slug]/page.tsx`.
+
 ## Adding content
 
 Go to https://imorion.lol/admin/ and sign in with a GitHub token. Saving in the panel commits to `main`, and the site updates by itself a few minutes later.

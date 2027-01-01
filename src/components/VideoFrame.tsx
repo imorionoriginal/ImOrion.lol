@@ -19,7 +19,7 @@ export default function VideoFrame({ embed, title }: { embed: VideoEmbed; title:
 
   return (
     <div
-      className={`overflow-hidden rounded-lg border border-line bg-panel ${
+      className={`overflow-hidden rounded-[10px] border border-line bg-panel ${
         embed.portrait ? "mx-auto aspect-[9/16] w-full max-w-[340px]" : "aspect-video"
       }`}
     >

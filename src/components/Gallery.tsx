@@ -32,22 +32,21 @@ export default function Gallery({ images, title }: { images: string[]; title: st
 
   return (
     <>
-      <div className="grid gap-2 sm:grid-cols-2">
+      <div className={`grid gap-3 ${images.length > 1 ? "sm:grid-cols-2" : ""}`}>
         {images.map((image, index) => (
           <button
             key={image}
             type="button"
             onClick={() => setActive(index)}
             aria-label={`Open ${title} screenshot ${index + 1}`}
-            className={`flex cursor-zoom-in items-center justify-center overflow-hidden rounded-lg border border-line bg-panel p-1 transition-colors hover:border-line-strong ${
-              index === 0 ? "aspect-video sm:col-span-2" : "aspect-[8/5]"
-            }`}
+            className="flex aspect-[16/10] cursor-zoom-in items-center justify-center overflow-hidden rounded-[6px] border border-line bg-panel transition-colors hover:border-white/40"
           >
             <Image
               src={image}
               alt=""
               {...INTRINSIC}
-              className="size-auto max-h-full max-w-full rounded-[5px] object-contain"
+              loading={index === 0 ? "eager" : "lazy"}
+              className="size-auto max-h-full max-w-full object-contain"
             />
           </button>
         ))}
@@ -91,11 +90,11 @@ export default function Gallery({ images, title }: { images: string[]; title: st
           <X size={18} strokeWidth={1.75} aria-hidden />
         </button>
         {images.length > 1 && (
-          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-xl border border-line bg-panel/90 p-1">
+          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-[10px] border border-line bg-panel p-1">
             <button type="button" onClick={() => step(-1)} aria-label="Previous screenshot" className={dialogButtonClass}>
               <ChevronLeft size={18} strokeWidth={1.75} aria-hidden />
             </button>
-            <span className="w-10 text-center font-mono text-xs tabular-nums text-fg-3">
+            <span className="w-10 text-center text-[14px] tabular-nums text-fg-2">
               {(active ?? 0) + 1}/{images.length}
             </span>
             <button type="button" onClick={() => step(1)} aria-label="Next screenshot" className={dialogButtonClass}>
